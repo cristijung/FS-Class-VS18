@@ -29,28 +29,28 @@ Ao final deste módulo, você será capaz de:
 ### Parte 1: HTML5 (Estrutura)
 
 * \[x\] **Aula 01:** Introdução à Web, estrutura básica do HTML e tags essenciais.
-* \[x\] **Aula 02:** Listas, links, imagens e tabelas.
-* \[x\] **Aula 03:** Formulários, inputs e validações nativas.
-* \[x\] **Aula 04:** HTML Semântico e boas práticas de acessibilidade.
+* \[x\] **Aula 01:** Listas, links, imagens e tabelas.
+* \[x\] **Aula 01:** Formulários, inputs e validações nativas.
+* \[x\] **Aula 01:** HTML Semântico e boas práticas de acessibilidade.
 
 ### Parte 2: CSS3 (Estilização)
 
-* \[ \] **Aula 05:** Seletores, cores, tipografia e o modelo de caixa (Box Model).
-* \[ \] **Aula 06:** Posicionamento e Layouts modernos com **Flexbox**.
-* \[ \] **Aula 07:** Layouts bidimensionais com **CSS Grid**.
-* \[ \] **Aula 08:** Responsividade (Media Queries), animações e transições.
+* \[ \] **Aula 01:** Seletores, cores, tipografia e o modelo de caixa (Box Model).
+* \[ \] **Aula 02:** Posicionamento e Layouts modernos com **Flexbox**.
+* \[ \] **Aula 02:** Layouts bidimensionais com **CSS Grid**.
+* \[ \] **Aula 02:** Responsividade (Media Queries), animações e transições.
 
 ### Parte 3: JavaScript (Interatividade)
 
-* \[ \] **Aula 09:** Lógica de programação, variáveis, tipos de dados e operadores.
-* \[ \] **Aula 10:** Estruturas condicionais, laços de repetição e funções.
-* \[ \] **Aula 11:** Arrays, Objetos e manipulação avançada de dados.
-* \[ \] **Aula 12:** Manipulação do DOM (Document Object Model) e Eventos.
-* \[ \] **Aula 13:** Consumo de APIs com `fetch` e `async/await`.
+* \[ \] **Aula 03:** Lógica de programação, variáveis, tipos de dados e operadores.
+* \[ \] **Aula 04:** Estruturas condicionais, laços de repetição e funções.
+* \[ \] **Aula 05:** Arrays, Objetos e manipulação avançada de dados.
+* \[ \] **Aula 06:** Manipulação do DOM (Document Object Model) e Eventos.
+* \[ \] **Aula 07:** Consumo de APIs com `fetch` e `async/await`.
 
 ---
 
-## 📂 Estrutura do Repositório
+## 📂 Estrutura do Repositório --> Exemplo
 
 ```text
 📦 modulo-html-css-js
@@ -99,7 +99,7 @@ Ao final deste módulo, você será capaz de:
 
 ---
 
-## 👨‍🏫 Instrutor(a) / Autor(a)
+## 👨‍🏫 TechLead / Autor(a)
 
-Desenvolvido por **\[Seu Nome\]**\
+Desenvolvido por **\[Cristina Jung\]**\
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/seu-perfil) [![GitHub](https://img.shields.io/badge/GitHub-100000?style=flat&logo=github&logoColor=white)](https://github.com/seu-usuario)
