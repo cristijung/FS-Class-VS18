@@ -1,0 +1,20 @@
+# Configurações locais do VS Code
+.vscode/
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependências e pacotes (caso utilize ferramentas futuras ou pacotes)
+node_modules/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.temp
+.cache/
+
+# Variáveis de ambiente
+.env
+.env.local
