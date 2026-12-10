@@ -1,0 +1,132 @@
+:root {
+  /* paleta com contraste acima de 7:1 (nível AAA WCAG) */
+  /* paleta com variáveis css */
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #334155;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --focus: #d97706;
+}
+
+/* '*' é o seletor universal-->seleciona todos os elementos, incluindo pseudo-elementos */
+/* '*::'before' e '*::after' --> pseudo-ewlementos: selecionam os pseudo-elementos antes e depois de todos os elementos */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* seletor de tag ou seletor de elemento: seleciona todos os elementos do tipo especificado */
+body {
+  margin: 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+/* seletor composto */
+h1, h2 {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+p {
+  max-width: 65ch;
+  color: var(--text-muted);
+}
+
+/* seletor de classe: seleciona todos os elementos com a classe especificada */
+.container {
+  width: min(90%, 44rem);
+  margin-inline: auto;
+  padding-block: 1.25rem;
+}
+
+/* foco visível para navegação por teclado */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* link oculto até receber foco */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  padding: 0.75rem 1rem;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+/* form */
+form {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin-top: 2rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input, button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #64748b;
+  margin-bottom: 1rem;
+}
+
+button {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+/* respeita preferência de movimento reduzido do sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
