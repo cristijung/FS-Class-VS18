@@ -13,10 +13,97 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style.css" />    
+    <link rel="stylesheet" href="./css/style.css" />
     <title>Cursos Online - Hub - Página Acessível</title>
   </head>
   <body>
-    <section></section>
+    <section>
+      <!-- link de âncora -->
+      <a href="#conteudo-principal" class="skip-link"
+        >Pular para o conteúdo principal</a
+      >
+      <!-- tag para cabeçalho do site, que contém o menu de navegação principal. 
+       O elemento <header> é um elemento semântico que representa uma seção introdutória ou um conjunto de informações de navegação. 
+        Ele pode conter elementos como logotipos, títulos, menus de navegação e outros elementos relacionados à introdução do conteúdo da página.  -->
+      <header class="container">
+        <!-- tag para barra de navegação -->
+        <nav aria-label="Menu principal">
+          <a href="#" class="logo"> 
+            <img src="./img/logo.jpeg" alt="Logo do Hub de Cursos Online" width="140" height="140"/>
+            Cursos Online</a>
+          <a href="#sobre">Sobre</a>
+        </nav>
+        <!-- Barra de Acessibilidade -->
+        <div class="barra-acessibilidade">
+          <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar tamanho da fonte">
+            A+
+          </button>
+          <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir tamanho da fonte">
+            A-
+          </button>
+          </div>
+      </header>
+
+      <!--o conteúdo principal  -->
+      <main id="conteudo-principal" class="container">
+        <h1>Bem-vindo ao Hub de Cursos Online</h1>
+        <p>
+          Explore uma variedade de cursos online para aprimorar suas habilidades
+          e expandir seu conhecimento.
+        </p>
+
+        <!--Imagem do banner-->
+       <figure class="destaque-imagem">
+          <img
+          id="imagem-curso"
+            src="./img/banner-cursos.jpeg"
+            alt="Imagem de um estudante assistindo a uma aula online em um laptop"
+            width="800"
+            height="400"
+          />
+          <button type="button" id="btn-filtro-imagem" aria-label="Alternar filtro de imagem" aria-pressed="false">
+            Alternar Tema
+          <figcaption>Aprenda no seu próprio ritmo com nossos cursos online.</figcaption>
+
+        </figure>
+        <form aria-labelledby="titulo-form">
+          <h2 id="titulo-form">Inscreva-se para receber novidades</h2>
+          <label for="nome">Nome:</label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder="Digite o seu nome"
+            required
+          />
+
+          <label for="email">Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="Digite o seu email"
+            required
+          />
+
+          <button type="submit">Inscrever-se</button>
+        </form>
+      </main>
+
+      <footer>
+        <small
+          >&copy; 2024 - <span id="ano-atual"></span> Hub de Cursos Online. Todos os direitos
+          reservados.</small
+        >
+
+        <script>
+            document.getElementById("ano-atual").textContent = new Date().getFullYear();
+        </script>
+      </footer>
+    </section>
+    <!-- defer garante q o DOM seja carregado antes do script, 
+    evitando erros de referência a elementos que ainda não existem na página. -->
+    <script src="./js/script.js" defer></script>
   </body>
 </html>

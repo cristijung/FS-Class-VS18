@@ -24,6 +24,9 @@ body {
   line-height: 1.6;
   color: var(--text);
   background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 
 /* seletor composto */
@@ -71,6 +74,20 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+main {
+  flex: 1;  
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  padding-block: 1.5rem;
 }
 
 .logo {
@@ -122,6 +139,8 @@ button {
 button:hover {
   background: var(--primary-hover);
 }
+
+
 
 /* respeita preferência de movimento reduzido do sistema */
 @media (prefers-reduced-motion: reduce) {
