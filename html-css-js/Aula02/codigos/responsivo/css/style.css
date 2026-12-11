@@ -1,0 +1,234 @@
+
+   /* 1. RESET E ESTILOS BASE (MOBILE FIRST) */
+  
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* - vh e dvh: definem a altura da viewport, 
+mas o dvh considera a barra de endereço do navegador no mobile, 
+evitando que o conteúdo fique escondido atrás dela
+*/
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Imagens base: nunca ultrapassam o container e preservam proporção */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Cabeçalho Mobile */
+.cabecalho {
+  background-color: #e546b5;
+  color: #ffffff;
+  padding: 1rem 0;
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.btn-menu {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.menu.aberto {
+  display: block;
+}
+
+.menu-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.menu-lista a {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  padding: 0.25rem 0;
+}
+
+/* Hero -- Mobile First */
+.hero {
+  padding: 1.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-texto {
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  margin-bottom: 0.5rem;
+  color: #0f172a;
+}
+
+.hero-midia img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Seção de Trilhas e Cards */
+.trilhas-secao {
+  margin-bottom: 2.5rem;
+}
+
+.trilhas-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.trilhas-topo h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+}
+
+.btn-filtro {
+  align-self: flex-start;
+  background-color: #ffffff;
+  color: #e54688;
+  border: 2px solid #e5466e;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter 0.25s ease;
+}
+
+/* Classe aplicada pelo JavaScript p demonstração em aula */
+.cards.imagens-destaque img {
+  filter: contrast(1.25) saturate(1.15);
+}
+
+.card-corpo {
+  padding: 1.15rem;
+}
+
+.card-corpo h3 {
+  font-size: 1.1rem;
+  color: #4f46e5;
+  margin-bottom: 0.4rem;
+}
+
+.rodape {
+  background-color: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+
+   /* 2. BREAKPOINT TABLET / DESKTOP (>= 768px) */  
+@media (min-width: 768px) {
+  .btn-menu {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+    width: auto;
+    margin-top: 0;
+  }
+
+  .menu-lista {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+
+  .hero {
+    padding: 2.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-texto {
+    text-align: left;
+  }
+
+  .trilhas-topo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}

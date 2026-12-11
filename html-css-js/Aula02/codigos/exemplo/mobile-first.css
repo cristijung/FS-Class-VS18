@@ -1,0 +1,57 @@
+/* somente exemplo de css mobile first*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --espaco-base: 1rem;
+  --cor-borda: #d4d4d8;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* Base Mobile First: 1 coluna em telas pequenas */
+.grade-cursos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-base);
+  padding: var(--espaco-base);
+}
+
+.card-curso {
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.75rem;
+  padding: var(--espaco-base);
+  min-width: 0;
+}
+
+/* Tablet e telas médias */
+@media (min-width: 768px) {
+  .grade-cursos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.5rem;
+  }
+}
+
+/* outro exemplo de tablet */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .grade-cursos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1.5rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .grade-cursos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 1200px;
+    margin-inline: auto;
+  }
+}
