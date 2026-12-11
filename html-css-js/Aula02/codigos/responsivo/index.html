@@ -1,11 +1,133 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevStart</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo Mobile First e Imagens Otimizadas</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
 </head>
 <body>
-    
+
+  <header class="cabecalho">
+    <div class="container cabecalho-conteudo">
+      <a href="#" class="logo">DevStart</a>
+
+      <button
+        type="button"
+        class="btn-menu"
+        id="btn-menu"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        ☰ Menu
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="menu-lista">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#trilhas">Trilhas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="hero-texto">
+        <h1>Aprenda Desenvolvimento Web</h1>
+        <p>Layout Mobile First com imagens otimizadas por resolução e formato.</p>
+      </div>
+
+      <!-- Imagem responsiva: troca o arquivo conforme a largura da tela -->
+      <figure class="hero-midia">
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            srcset="./img/hero-desktop.webp"
+            type="image/webp"
+          >
+          <source
+            srcset="./img/hero-mobile.webp"
+            type="image/webp"
+          >
+          <img
+            src="./img/hero-fallback.webp"
+            alt="Estudante programando em um notebook em mesa iluminada"
+            width="800"
+            height="450"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+      </figure>
+    </section>
+
+    <section class="trilhas-secao" id="trilhas" aria-label="Trilhas de estudo">
+      <div class="trilhas-topo">
+        <h2>Trilhas em Destaque</h2>
+        <!-- Botão didático para demonstrar filtro CSS nas imagens via JS -->
+        <button type="button" class="btn-filtro" id="btn-filtro">
+          Aplicar filtro alto contraste
+        </button>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img
+            src="./img/card-html.webp"
+            alt="Código HTML estruturado com tags semânticas na tela"
+            width="600"
+            height="338"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="card-corpo">
+            <h3>HTML Semântico</h3>
+            <p>Estruturação clara para navegadores, SEO e leitores de tela.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/card-css.webp"
+            alt="Grade responsiva exibindo layout de celular e desktop"
+            width="600"
+            height="338"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="card-corpo">
+            <h3>CSS Mobile First</h3>
+            <p>Estilos base para telas pequenas com expansão via <code>min-width</code>.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img
+            src="./img/card-js.webp"
+            alt="Console do navegador inspecionando elementos e eventos do DOM"
+            width="600"
+            height="338"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="card-corpo">
+            <h3>JavaScript DOM</h3>
+            <p>Interatividade leve para controlar estados e inspecionar mídia.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" id="contato">
+    <div class="container">
+      <p>Exemplo didático — Responsividade e Imagens Otimizadas</p>
+    </div>
+  </footer>
+
+  <script src="./js/script.js"></script>
 </body>
 </html>
