@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Landing Page responsiva e acessível dedicada ao Black Sabbath: história em Birmingham, discos clássicos, arquivo de shows e fã-clube." />
+  <title>Black Sabbath | Arquivo, Discografia e Fã-Clube</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#" class="logo" aria-label="Black Sabbath - Página inicial">
+        <span aria-hidden="true">✝</span> BLACK SABBATH
+      </a>
+
+      <button
+        type="button"
+        id="btn-menu"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        aria-label="Abrir menu de navegação"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <div id="menu-principal" class="nav-drawer" data-open="false">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-list">
+            <li><a href="#legado">Legado</a></li>
+            <li><a href="#discografia">Discos</a></li>
+            <li><a href="#shows">Shows</a></li>
+            <li><a href="#newsletter">Fã-Clube</a></li>
+          </ul>
+        </nav>
+
+        <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade visual">
+          <button type="button" id="btn-theme" class="btn-control" aria-pressed="false">
+            Tema Claro
+          </button>
+          <button type="button" id="btn-font-decrease" class="btn-control" aria-label="Diminuir tamanho da fonte">
+            A-
+          </button>
+          <button type="button" id="btn-font-increase" class="btn-control" aria-label="Aumentar tamanho da fonte">
+            A+
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    <!-- Hero Responsivo -->
+    <section class="hero" aria-labelledby="titulo-hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="badge">Birmingham • Desde 1968</p>
+          <h1 id="titulo-hero">Os Riffs Que Forjaram o Heavy Metal</h1>
+          <p>
+            Da atmosfera sombria das fábricas de Birmingham às grandes arenas mundiais, o som pesado e denso do Black Sabbath definiu gerações.
+          </p>
+          <div class="hero-actions">
+            <a href="#discografia" class="btn-primary">Explorar Discos</a>
+            <a href="#newsletter" class="btn-secondary">Entrar no Fã-Clube</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <picture>
+            <source media="(min-width: 768px)" srcset="./img/black-sabbath.webp" />
+            <img
+              src="./img/sabbath-palco-mobile.webp"
+              alt="Banda Black Sabbath tocando ao vivo no palco com iluminação dramática e cenário gótico"
+              width="640"
+              height="420"
+              fetchpriority="high"
+            />
+          </picture>
+          <figcaption>Registro histórico de apresentação ao vivo no palco.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Legado e Discografia Clássica -->
+    <section id="legado" class="section-alt" aria-labelledby="titulo-legado">
+      <div class="container about-grid">
+        <figure class="album-media">
+          <img
+            src="./img/album.webp"
+            alt="Disco de vinil clássico de heavy metal sobre superfície escura com iluminação suave"
+            width="400"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <div>
+          <h2 id="titulo-legado">Origens e Peso Sonoro</h2>
+          <p>
+            Com afinações graves, andamentos lentos e letras que abordavam guerra, alienação e o lado obscuro da humanidade, a banda transformou o rock no fim dos anos 1960 e início dos anos 1970.
+          </p>
+          <ul class="tracklist">
+            <li>Black Sabbath (1970) <span>"N.I.B."</span></li>
+            <li>Paranoid (1970) <span>"War Pigs"</span></li>
+            <li>Master of Reality (1971) <span>"Sweet Leaf"</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Discos com Filtro Dinâmico via DOM -->
+    <section id="discografia" class="container" aria-labelledby="titulo-discos">
+      <div class="section-header">
+        <h2 id="titulo-discos">Álbuns em Destaque</h2>
+
+        <div class="filter-group">
+          <label for="filtro-era">Era:</label>
+          <select id="filtro-era">
+            <option value="todas">Todas as eras</option>
+            <option value="Anos 70">Anos 70</option>
+            <option value="Anos 80">Anos 80</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="status-filtro" class="sr-only" aria-live="polite"></p>
+
+      <div id="lista-discos" class="shows-grid">
+        <article class="show-card" data-era="Anos 70">
+          <div>
+            <time datetime="1970-02-13">FEV 1970</time>
+            <h3>Black Sabbath</h3>
+            <p>Álbum de estreia gravado em estúdio com clima gótico pioneiro.</p>
+          </div>
+          <button type="button" class="btn-secondary btn-aviso" data-item="Black Sabbath (1970)">
+            Marcar Favorito
+          </button>
+        </article>
+
+        <article class="show-card" data-era="Anos 70">
+          <div>
+            <time datetime="1970-09-18">SET 1970</time>
+            <h3>Paranoid</h3>
+            <p>Inclui "Iron Man", "Paranoid" e "War Pigs".</p>
+          </div>
+          <button type="button" class="btn-secondary btn-aviso" data-item="Paranoid (1970)">
+            Marcar Favorito
+          </button>
+        </article>
+
+        <article class="show-card" data-era="Anos 80">
+          <div>
+            <time datetime="1980-04-25">ABR 1980</time>
+            <h3>Heaven and Hell</h3>
+            <p>Fase renovada com riffs diretos e faixa-título emblemática.</p>
+          </div>
+          <button type="button" class="btn-secondary btn-aviso" data-item="Heaven and Hell (1980)">
+            Marcar Favorito
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Arquivo de Shows -->
+    <section id="shows" class="section-alt" aria-labelledby="titulo-shows">
+      <div class="container">
+        <h2 id="titulo-shows">Marcos ao Vivo</h2>
+        <div class="shows-grid">
+          <article class="show-card">
+            <div>
+              <time datetime="1970-12-20">20 DEZ 1970</time>
+              <h3>Paris Theatre — Londres</h3>
+              <p>Sessão icônica transmitida no rádio com repertório dos dois primeiros discos.</p>
+            </div>
+          </article>
+
+          <article class="show-card">
+            <div>
+              <time datetime="1978-08-26">26 AGO 1978</time>
+              <h3>Hammersmith Odeon — Londres</h3>
+              <p>Registro marcante da formação original nos palcos britânicos.</p>
+            </div>
+          </article>
+
+          <article class="show-card">
+            <div>
+              <time datetime="2017-02-04">04 FEV 2017</time>
+              <h3>Genting Arena — Birmingham</h3>
+              <p>Encerramento da turnê final na cidade natal da banda.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário Acessível -->
+    <section id="newsletter" class="container" aria-labelledby="titulo-form">
+      <div class="form-container">
+        <h2 id="titulo-form">Fã-Clube do Sabbath</h2>
+        <p id="desc-form">Receba reedições, curiosidades históricas e avisos especiais. Campos com * são obrigatórios.</p>
+
+        <form id="form-newsletter" novalidate aria-describedby="desc-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nome">Nome completo *</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                required
+                aria-required="true"
+                autocomplete="name"
+                placeholder="Ex: Maria Cristina"
+              />
+              <span class="error-msg" id="erro-nome" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail principal *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                aria-required="true"
+                autocomplete="email"
+                placeholder="voce@exemplo.com"
+              />
+              <span class="error-msg" id="erro-email" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <fieldset class="form-fieldset">
+            <legend>Formato de coleção preferido</legend>
+            <div class="radio-options">
+              <div class="radio-group">
+                <input type="radio" id="formato-vinil" name="formato" value="vinil" checked />
+                <label for="formato-vinil">Vinil LP</label>
+              </div>
+              <div class="radio-group">
+                <input type="radio" id="formato-streaming" name="formato" value="streaming" />
+                <label for="formato-streaming">Streaming / CD</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="aceite-lgpd" name="aceite" required aria-required="true" />
+            <label for="aceite-lgpd">Concordo em receber novidades do fã-clube por e-mail *</label>
+          </div>
+          <span class="error-msg" id="erro-aceite" aria-live="polite"></span>
+
+          <button type="submit" class="btn-primary btn-submit">Registrar no Fã-Clube</button>
+
+          <div id="form-feedback" role="status" aria-live="polite" class="feedback-box"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="ano-atual"></span> Projeto Black Sabbath — HTML, CSS, JS e Acessibilidade.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
