@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Os Arquivos de Drácula — Fetch &amp; Axios - JsAssíncrono</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="icon" type="image/png" href="./favicon.ico">
+
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo__conteudo">
+      <span class="badge-aula">JS Assíncrono</span>
+      <h1>Crônicas da Transilvânia</h1>
+      <p class="subtitulo">
+        Explorando a lenda do Conde Drácula através de requisições assíncronas com <strong>Fetch API</strong> e <strong>Axios</strong>.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- painel de controles -->
+    <section class="painel-controle" aria-labelledby="titulo-controles">
+      <div class="painel-controle__info">
+        <h2 id="titulo-controles">Laboratório de Requisições</h2>
+        <p>Compare o comportamento do <code>fetch()</code> nativo e do <code>axios.get()</code> em tempo real.</p>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="btn-fetch" class="btn btn--primario">
+          1. Buscar Relatos (Fetch API)
+        </button>
+        <button type="button" id="btn-axios" class="btn btn--secundario">
+          2. Buscar Personagens (Axios)
+        </button>
+        <button type="button" id="btn-paralelo" class="btn btn--dourado">
+          3. Carregar Tudo (Promise.all)
+        </button>
+        <button type="button" id="btn-erro" class="btn btn--perigo">
+          4. Simular Erro 404
+        </button>
+      </div>
+
+      <!-- barra de status e telemetria -->
+      <div id="status-bar" class="status-bar" role="status" aria-live="polite">
+        Aguardando comando para iniciar requisição assíncrona...
+      </div>
+    </section>
+
+    <!-- seção1: resultados via Fetch API -->
+    <section class="secao-dados" aria-labelledby="titulo-relatos">
+      <div class="secao-dados__cabecalho">
+        <h2 id="titulo-relatos">Diário de Bordo &amp; Cartas (via Fetch)</h2>
+        <span class="tag-tech">response.json() + checagem manual de response.ok</span>
+      </div>
+      <div id="lista-relatos" class="grid-cards">
+        <p class="placeholder-texto">Clique em "Buscar Relatos (Fetch API)" para consultar os registros.</p>
+      </div>
+    </section>
+
+    <!-- seção2: resultados via Axios -->
+    <section class="secao-dados" aria-labelledby="titulo-personagens">
+      <div class="secao-dados__cabecalho">
+        <h2 id="titulo-personagens">Dossiê dos Envolvidos (via Axios)</h2>
+        <span class="tag-tech">response.data automático + rejeição nativa em erro HTTP</span>
+      </div>
+      <div id="lista-personagens" class="grid-cards">
+        <p class="placeholder-texto">Clique em "Buscar Personagens (Axios)" para carregar o dossiê.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Material Didático — Aula 03: Promises, Async/Await, Fetch API e Axios.</p>
+    </div>
+  </footer>
+
+  <!-- Axios via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <!-- Script principal -->
+  <script src="./js/app.js"></script>
+</body>
+</html>
