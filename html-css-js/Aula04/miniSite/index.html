@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plataforma de adoção responsável de cães e gatos com busca inteligente e cadastro assistido.">
+  <title>Amigo Fiel | Adoção Responsável</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+  <body>
+    <!-- Link de salto para navegação por teclado (WCAG 2.4.1) -->
+    <a href="#conteudo-principal" class="skip-link"
+      >Pular para o conteúdo principal</a
+    >
+
+    <header class="header">
+      <div class="container header-content">
+        <a href="#" class="logo" aria-label="Amigo Fiel - Página Inicial">
+          🐾 Amigo<span>Fiel</span>
+        </a>
+
+        <nav aria-label="Navegação principal">
+          <button
+            type="button"
+            class="menu-toggle"
+            id="btn-menu"
+            aria-expanded="false"
+            aria-controls="menu-lista"
+            aria-label="Abrir menu de navegação"
+          >
+            ☰
+          </button>
+
+          <ul class="nav-list" id="menu-lista">
+            <li><a href="#vitrine">Quero Adotar</a></li>
+            <li><a href="#cadastro-adocao">Formulário de Adoção</a></li>
+            <li>
+              <a
+                href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20Amigo%20Fiel%20e%20gostaria%20de%20tirar%20d%C3%BAvidas%20sobre%20ado%C3%A7%C3%A3o."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-whatsapp"
+                aria-label="Abrir WhatsApp para falar com a equipe do Amigo Fiel (abre em nova aba)"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                id="btn-contraste"
+                class="btn-outline"
+                aria-pressed="false"
+              >
+                Alto Contraste
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <!-- Hero Section com imagem otimizada (LCP) -->
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="container hero-grid">
+          <div class="hero-texto">
+            <h1 id="hero-titulo">Encontre seu novo melhor amigo hoje mesmo.</h1>
+            <p>
+              Conectamos animais resgatados a lares cheios de amor. Todo o
+              processo é transparente, gratuito e acompanhado.
+            </p>
+            <a href="#vitrine" class="btn-primary">Ver animais disponíveis</a>
+          </div>
+
+          <div class="hero-imagem">
+            <!-- Dimensões explícitas evitam Layout Shift (CLS) -->
+            <img
+              src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80"
+              alt="Dois cães felizes correndo juntos em um parque ensolarado"
+              width="800"
+              height="533"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Vitrine com Filtro Interativo + API Pública -->
+      <section
+        id="vitrine"
+        class="vitrine container"
+        aria-labelledby="vitrine-titulo"
+      >
+        <div class="vitrine-header">
+          <div>
+            <h2 id="vitrine-titulo">Amigos esperando por um lar</h2>
+            <p>
+              Filtre por espécie ou busque novos amigos em tempo real via API.
+            </p>
+          </div>
+
+          <!-- Barra de Filtros e Ação Assíncrona -->
+          <div
+            class="controles-vitrine"
+            role="region"
+            aria-label="Filtros de animais"
+          >
+            <div
+              class="filtros-grupo"
+              role="group"
+              aria-label="Filtrar por espécie"
+            >
+              <button
+                type="button"
+                class="btn-filtro ativo"
+                data-filtro="todos"
+                aria-pressed="true"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="cachorro"
+                aria-pressed="false"
+              >
+                Cães
+              </button>
+              <button
+                type="button"
+                class="btn-filtro"
+                data-filtro="gato"
+                aria-pressed="false"
+              >
+                Gatos
+              </button>
+            </div>
+
+            <button type="button" id="btn-carregar-api" class="btn-secondary">
+              + Buscar novos amigos (API)
+            </button>
+          </div>
+        </div>
+
+        <!-- Região viva para leitores de tela anunciarem mudanças na vitrine -->
+        <div id="status-vitrine" class="sr-only" aria-live="polite"></div>
+
+        <!-- Grid de Cards -->
+        <div class="cards-grid" id="lista-pets">
+          <!-- Cards iniciais renderizados via HTML/JS -->
+        </div>
+      </section>
+
+      <!-- Formulário Avançado de Adoção -->
+      <section
+        id="cadastro-adocao"
+        class="secao-form"
+        aria-labelledby="form-titulo"
+      >
+        <div class="container">
+          <div class="form-wrapper">
+            <h2 id="form-titulo">Solicitação de Adoção</h2>
+            <p>
+              Preencha seus dados. Ao digitar o CEP, buscaremos seu endereço
+              automaticamente.
+            </p>
+
+            <form id="form-adocao" novalidate>
+              <!-- Grupo 1: Dados Pessoais -->
+              <fieldset>
+                <legend>1. Seus Dados Pessoais</legend>
+
+                <div class="form-grid">
+                  <div class="campo">
+                    <label for="nome"
+                      >Nome completo <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="nome"
+                      name="nome"
+                      required
+                      minlength="3"
+                      autocomplete="name"
+                      aria-describedby="erro-nome"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-nome"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="email"
+                      >E-mail <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      required
+                      autocomplete="email"
+                      placeholder="voce@exemplo.com"
+                      aria-describedby="erro-email"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-email"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="telefone"
+                      >WhatsApp / Telefone
+                      <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="tel"
+                      id="telefone"
+                      name="telefone"
+                      required
+                      placeholder="(51) 99999-9999"
+                      maxlength="15"
+                      autocomplete="tel"
+                      aria-describedby="erro-telefone"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-telefone"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="pet-escolhido"
+                      >Qual pet deseja adotar?
+                      <span aria-hidden="true">*</span></label
+                    >
+                    <select
+                      id="pet-escolhido"
+                      name="pet"
+                      required
+                      aria-describedby="erro-pet"
+                    >
+                      <option value="">Selecione um amigo...</option>
+                    </select>
+                    <span
+                      class="mensagem-erro"
+                      id="erro-pet"
+                      role="alert"
+                    ></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Grupo 2: Endereço com Consumo de API (ViaCEP) -->
+              <fieldset>
+                <legend>2. Endereço Residencial (Busca Automática)</legend>
+
+                <div class="form-grid">
+                  <div class="campo">
+                    <label for="cep"
+                      >CEP <span aria-hidden="true">*</span></label
+                    >
+                    <div class="cep-wrapper">
+                      <input
+                        type="text"
+                        id="cep"
+                        name="cep"
+                        required
+                        placeholder="00000-000"
+                        maxlength="9"
+                        inputmode="numeric"
+                        aria-describedby="erro-cep status-cep"
+                      />
+                      <span
+                        id="status-cep"
+                        class="loader-texto"
+                        aria-live="polite"
+                      ></span>
+                    </div>
+                    <span
+                      class="mensagem-erro"
+                      id="erro-cep"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="logradouro"
+                      >Rua / Avenida <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="logradouro"
+                      name="logradouro"
+                      required
+                      aria-describedby="erro-logradouro"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-logradouro"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="bairro"
+                      >Bairro <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="bairro"
+                      name="bairro"
+                      required
+                      aria-describedby="erro-bairro"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-bairro"
+                      role="alert"
+                    ></span>
+                  </div>
+
+                  <div class="campo">
+                    <label for="cidade"
+                      >Cidade / UF <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="cidade"
+                      name="cidade"
+                      required
+                      readonly
+                      aria-describedby="erro-cidade"
+                    />
+                    <span
+                      class="mensagem-erro"
+                      id="erro-cidade"
+                      role="alert"
+                    ></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- Grupo 3: Perfil do Lar -->
+              <fieldset>
+                <legend>3. Sobre o Lar e Compromisso</legend>
+
+                <div class="campo">
+                  <span class="label-grupo"
+                    >Tipo de moradia: <span aria-hidden="true">*</span></span
+                  >
+                  <div class="radio-grupo">
+                    <label
+                      ><input
+                        type="radio"
+                        name="moradia"
+                        value="casa"
+                        required
+                      />
+                      Casa com pátio</label
+                    >
+                    <label
+                      ><input type="radio" name="moradia" value="apartamento" />
+                      Apartamento telado</label
+                    >
+                  </div>
+                  <span
+                    class="mensagem-erro"
+                    id="erro-moradia"
+                    role="alert"
+                  ></span>
+                </div>
+
+                <div class="campo">
+                  <label for="motivacao"
+                    >Por que você deseja adotar este pet?
+                    <span aria-hidden="true">*</span></label
+                  >
+                  <textarea
+                    id="motivacao"
+                    name="motivacao"
+                    rows="3"
+                    required
+                    minlength="15"
+                    placeholder="Conte um pouco sobre sua rotina..."
+                    aria-describedby="erro-motivacao"
+                  ></textarea>
+                  <span
+                    class="mensagem-erro"
+                    id="erro-motivacao"
+                    role="alert"
+                  ></span>
+                </div>
+
+                <div class="campo checkbox-campo">
+                  <label>
+                    <input
+                      type="checkbox"
+                      id="termo"
+                      name="termo"
+                      required
+                      aria-describedby="erro-termo"
+                    />
+                    Declaro que tenho ciência da posse responsável e
+                    comprometo-me com os cuidados veterinários. *
+                  </label>
+                  <span
+                    class="mensagem-erro"
+                    id="erro-termo"
+                    role="alert"
+                  ></span>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn-primary btn-submit">
+                Enviar Solicitação de Adoção
+              </button>
+            </form>
+
+            <!-- Feedback final de envio -->
+            <div
+              id="feedback-formulario"
+              class="feedback-box"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          Amigo Fiel &copy; <span id="ano-atual"></span> — Projeto Didático
+          Vanilla Web (HTML5, CSS3, JS ES6+)
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
