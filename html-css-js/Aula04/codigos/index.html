@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array, Array de Objetos e Retornos em JS</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Array, Array de Objetos e Retornos</h1>
+    <p class="subtitulo">Abra o Console (F12) para ver os dados brutos e clique nos botões para testar os retornos.</p>
+
+    <section class="bloco">
+      <h2>1. Array simples</h2>
+      <p id="saida-array"></p>
+    </section>
+
+    <section class="bloco">
+      <h2>2. Array de objetos</h2>
+      <ul id="lista-alunos"></ul>
+    </section>
+
+    <section class="bloco">
+      <h2>3. Tipos de retorno em funções</h2>
+      <div class="acoes">
+        <button type="button" id="btn-valor">Retorno primitivo (string/número)</button>
+        <button type="button" id="btn-objeto">Retorno de objeto</button>
+        <button type="button" id="btn-array">Retorno de array filtrado</button>
+        <button type="button" id="btn-sem-retorno">Função sem return (undefined)</button>
+      </div>
+      <pre id="saida-retorno" class="resultado">Clique em um botão para ver o retorno.</pre>
+    </section>
+
+        <section class="bloco">
+      <h2>4. Diferença entre undefined e null</h2>
+      <div class="acoes">
+        <button type="button" id="btn-undefined">Testar undefined</button>
+        <button type="button" id="btn-null">Testar null</button>
+        <button type="button" id="btn-comparacao">Comparar (== vs ===)</button>
+      </div>
+      <pre id="saida-nulos" class="resultado">Clique para comparar undefined e null.</pre>
+    </section>
+
+  </main>
+</body>
+</html>
