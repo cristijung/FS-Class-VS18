@@ -1,0 +1,6 @@
+{
+  "tarefas": [
+    { "id": "1", "titulo": "Configurar Bootstrap via CDN", "concluida": true },
+    { "id": "2", "titulo": "Praticar desestruturação em JS", "concluida": false }
+  ]
+}
