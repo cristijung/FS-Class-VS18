@@ -8,12 +8,12 @@
     {
       "id": "2",
       "titulo": "Praticar desestruturação em JS",
-      "concluida": false
+      "concluida": true
     },
     {
       "id": "aGiUsaqY1fc",
       "titulo": "Codar",
-      "concluida": false
+      "concluida": true
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
